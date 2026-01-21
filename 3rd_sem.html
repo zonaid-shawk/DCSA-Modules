@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third Semester - DCSA-242</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@100;300;400;500;700&family=Sofia&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #1a5d85;
+      --secondary-color: #0089a3;
+      --accent-color: #fc7508;
+      --light-color: #f0f8ff;
+      --dark-color: #0a2942;
+      --text-color: #333;
+      --text-light: #fff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --border-radius: 8px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #f9f9f9;
+      letter-spacing: 0.5px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Header Styles */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+      color: var(--text-light);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0icGF0dGVybiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 1;
+    }
+
+    .logo-container img {
+      width: 60px;
+      height: 60px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .header-text h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .header-text p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .main-body {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    /* School Banner */
+    .school-banner {
+      background: linear-gradient(90deg, var(--secondary-color), #00a8cc);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .school-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .school-banner p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .school-banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cmVjdCB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNiKSIvPjwvc3ZnPg==');
+      opacity: 0.3;
+    }
+
+    /* Program Info */
+    .program-info {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .program-info h2 {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .program-info h2 i {
+      color: var(--accent-color);
+    }
+
+    .program-card {
+      background: var(--light-color);
+      border-left: 4px solid var(--accent-color);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+
+    .program-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .program-card h3 {
+      color: var(--secondary-color);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .program-card p {
+      font-size: 1.1rem;
+      color: var(--dark-color);
+    }
+
+    /* Semester Progress */
+    .semester-progress {
+      padding: 1.5rem 2rem;
+      background: linear-gradient(90deg, rgba(26, 93, 133, 0.1), rgba(0, 137, 163, 0.1));
+      border-radius: var(--border-radius);
+      margin: 2rem;
+    }
+
+    .progress-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      flex: 1;
+    }
+
+    .progress-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: -50%;
+      width: 100%;
+      height: 2px;
+      background: #ddd;
+      z-index: 1;
+    }
+
+    .progress-step.completed:not(:last-child)::after {
+      background: var(--accent-color);
+    }
+
+    .progress-step.active:not(:last-child)::after {
+      background: var(--accent-color);
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background: #ddd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .progress-step.completed .step-icon {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    .progress-step.active .step-icon {
+      background: var(--secondary-color);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .progress-step.completed .step-label {
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    .progress-step.active .step-label {
+      color: var(--secondary-color);
+      font-weight: 600;
+    }
+
+    /* Module Information */
+    .module-info-section {
+      padding: 2.5rem 2rem;
+    }
+
+    .module-info-section h2 {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .module-info-section h2 i {
+      color: var(--accent-color);
+    }
+
+    .module_table {
+      margin-top: 1.5rem;
+      overflow-x: auto;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      min-width: 600px;
+    }
+
+    caption {
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      text-align: center;
+      caption-side: top;
+    }
+
+    thead {
+      background-color: var(--light-color);
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 600;
+      text-align: left;
+      padding: 1rem;
+      border-bottom: 2px solid var(--secondary-color);
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    tbody tr {
+      transition: var(--transition);
+    }
+
+    tbody tr:hover {
+      background-color: rgba(26, 93, 133, 0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Project Module Special Styling */
+    .project-row {
+      background: linear-gradient(90deg, rgba(252, 117, 8, 0.1), rgba(252, 117, 8, 0.05)) !important;
+      border-left: 4px solid var(--accent-color);
+    }
+
+    .project-row:hover {
+      background: linear-gradient(90deg, rgba(252, 117, 8, 0.15), rgba(252, 117, 8, 0.1)) !important;
+    }
+
+    /* Module Details */
+    .module-details {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .module-card {
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid #eaeaea;
+      transition: var(--transition);
+    }
+
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .module-card.project {
+      border: 2px solid var(--accent-color);
+    }
+
+    .module-header {
+      background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+      color: white;
+      padding: 1.2rem;
+    }
+
+    .module-card.project .module-header {
+      background: linear-gradient(90deg, var(--accent-color), #e56707);
+    }
+
+    .module-header h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .module-header .code {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .module-body {
+      padding: 1.5rem;
+    }
+
+    .module-body p {
+      margin-bottom: 1rem;
+      color: #666;
+    }
+
+    .module-stats {
+      display: flex;
+      justify-content: space-between;
+      background: var(--light-color);
+      padding: 0.8rem;
+      border-radius: var(--border-radius);
+      margin-top: 1rem;
+    }
+
+    .module-card.project .module-stats {
+      background: rgba(252, 117, 8, 0.1);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-weight: bold;
+      color: var(--primary-color);
+      font-size: 1.2rem;
+    }
+
+    .module-card.project .stat-value {
+      color: var(--accent-color);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    /* Special Project Info */
+    .project-info {
+      background: linear-gradient(90deg, rgba(252, 117, 8, 0.05), rgba(252, 117, 8, 0.02));
+      border: 1px dashed var(--accent-color);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .project-info h4 {
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .project-info ul {
+      list-style-type: none;
+      margin-left: 1.5rem;
+    }
+
+    .project-info li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .project-info li:before {
+      content: '•';
+      color: var(--accent-color);
+      font-size: 1.5rem;
+      position: absolute;
+      left: 0;
+      top: -5px;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 3rem 0 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, var(--accent-color), #e56707);
+      color: white;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: 0 4px 8px rgba(252, 117, 8, 0.2);
+    }
+
+    .nav-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(252, 117, 8, 0.3);
+      color: white;
+    }
+
+    .nav-button.secondary {
+      background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+      box-shadow: 0 4px 8px rgba(26, 93, 133, 0.2);
+    }
+
+    .nav-button.secondary:hover {
+      box-shadow: 0 6px 12px rgba(26, 93, 133, 0.3);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: white;
+      padding: 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-section h3 {
+      color: var(--accent-color);
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid rgba(252, 117, 8, 0.3);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .footer-section p {
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1rem;
+      }
+
+      .logo-container {
+        margin-bottom: 1rem;
+      }
+
+      .header-text h1 {
+        font-size: 1.5rem;
+      }
+
+      .school-banner h2 {
+        font-size: 1.6rem;
+      }
+
+      .program-info,
+      .module-info-section {
+        padding: 2rem 1.5rem;
+      }
+
+      .progress-container {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .progress-step:not(:last-child)::after {
+        display: none;
+      }
+
+      .module-details {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-text h1 {
+        font-size: 1.3rem;
+      }
+
+      .school-banner {
+        padding: 2rem 1rem;
+      }
+
+      .school-banner h2 {
+        font-size: 1.4rem;
+      }
+
+      .program-card h3 {
+        font-size: 1.3rem;
+      }
+
+      th,
+      td {
+        padding: 0.8rem 0.5rem;
+      }
+    }
+
+    /* Animation for page load */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .main-body {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .module-card {
+      animation: fadeIn 0.8s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .module-card:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .module-card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .module-card:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .module-card:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header Section -->
+  <header class="header">
+    <div class="logo-container">
+      <img src="./bou logo.svg" alt="Bangladesh Open University Logo">
+      <div class="header-text">
+        <h1>Bangladesh Open University</h1>
+        <p>School of Science and Technology</p>
+      </div>
+    </div>
+    <div class="header-text">
+      <h2>Third Semester</h2>
+      <p>DCSA-242: Diploma in Computer Science & Application</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <main class="main-body">
+      <!-- School Banner -->
+      <section class="school-banner">
+        <h2>School of Science and Technology</h2>
+        <p>Final Semester Modules - Diploma in Computer Science and Application</p>
+      </section>
+
+      <!-- Program Information -->
+      <section class="program-info">
+        <h2><i class="fas fa-graduation-cap"></i> Program Information</h2>
+        <div class="program-card">
+          <h3>Diploma in Computer Science and Application (DCSA)</h3>
+          <p>The third and final semester of the DCSA program focuses on advanced topics and practical applications,
+            culminating in a comprehensive project. This semester prepares students for professional careers with skills
+            in graphics design, troubleshooting, networking, and project implementation.</p>
+        </div>
+      </section>
+
+      <!-- Semester Progress -->
+      <section class="semester-progress">
+        <h3><i class="fas fa-tasks"></i> Program Progress</h3>
+        <div class="progress-container">
+          <div class="progress-step completed">
+            <div class="step-icon">
+              <i class="fas fa-check"></i>
+            </div>
+            <div class="step-label">First Semester</div>
+          </div>
+          <div class="progress-step completed">
+            <div class="step-icon">
+              <i class="fas fa-check"></i>
+            </div>
+            <div class="step-label">Second Semester</div>
+          </div>
+          <div class="progress-step active">
+            <div class="step-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="step-label">Third Semester</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module Information -->
+      <section class="module-info-section">
+        <h2><i class="fas fa-book"></i> Third Semester Modules</h2>
+        <p>Final semester modules focusing on advanced topics and practical application through project work.</p>
+
+        <!-- Module Table -->
+        <div class="module_table">
+          <table>
+            <caption>Third Semester Module Details</caption>
+            <thead>
+              <tr>
+                <th>SL No.</th>
+                <th>Module Name</th>
+                <th>Code</th>
+                <th>Number of Classes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>Graphics Design</td>
+                <td>3301</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td>02</td>
+                <td>Microcomputer Troubleshooting</td>
+                <td>3302</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td>Computer Networks</td>
+                <td>3303</td>
+                <td>10</td>
+              </tr>
+              <tr class="project-row">
+                <td>04</td>
+                <td><strong>Project</strong></td>
+                <td>3304</td>
+                <td>--</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Module Cards -->
+        <div class="module-details">
+          <div class="module-card">
+            <div class="module-header">
+              <h4>Graphics Design</h4>
+              <div class="code">Code: 3301</div>
+            </div>
+            <div class="module-body">
+              <p>Introduction to graphic design principles, tools, and techniques. Covers digital imaging, typography,
+                layout design, and using industry-standard software like Adobe Photoshop and Illustrator.</p>
+              <div class="module-stats">
+                <div class="stat">
+                  <div class="stat-value">10</div>
+                  <div class="stat-label">Classes</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">Creative</div>
+                  <div class="stat-label">Design</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-header">
+              <h4>Microcomputer Troubleshooting</h4>
+              <div class="code">Code: 3302</div>
+            </div>
+            <div class="module-body">
+              <p>Practical skills in diagnosing, maintaining, and repairing computer systems. Covers hardware
+                troubleshooting, software issues, preventive maintenance, and repair techniques.</p>
+              <div class="module-stats">
+                <div class="stat">
+                  <div class="stat-value">10</div>
+                  <div class="stat-label">Classes</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">Technical</div>
+                  <div class="stat-label">Skills</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-header">
+              <h4>Computer Networks</h4>
+              <div class="code">Code: 3303</div>
+            </div>
+            <div class="module-body">
+              <p>Advanced study of networking concepts, protocols, network design, implementation, and management.
+                Covers LAN, WAN, wireless networks, network security, and administration.</p>
+              <div class="module-stats">
+                <div class="stat">
+                  <div class="stat-value">10</div>
+                  <div class="stat-label">Classes</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">Networking</div>
+                  <div class="stat-label">Expertise</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card project">
+            <div class="module-header">
+              <h4><i class="fas fa-project-diagram"></i> Project</h4>
+              <div class="code">Code: 3304</div>
+            </div>
+            <div class="module-body">
+              <p>Capstone project integrating knowledge from all semesters. Students design, develop, and implement a
+                complete software application or system under faculty supervision.</p>
+              <div class="module-stats">
+                <div class="stat">
+                  <div class="stat-value">Final</div>
+                  <div class="stat-label">Project</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">Capstone</div>
+                  <div class="stat-label">Experience</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Information -->
+        <div class="project-info">
+          <h4><i class="fas fa-info-circle"></i> About the Final Project</h4>
+          <p>The project module (3304) is the culmination of the DCSA program where students demonstrate their
+            comprehensive understanding of computer science concepts through practical application.</p>
+          <ul>
+            <li>Integrates knowledge from all three semesters</li>
+            <li>Can be software development, system implementation, or research-based</li>
+            <li>Completed under the guidance of a faculty supervisor</li>
+            <li>Includes documentation, implementation, and presentation</li>
+            <li>Prepares students for real-world problem-solving</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Navigation Buttons -->
+      <div class="nav-buttons">
+        <a href="/1st_sem.html" class="nav-button secondary">
+          <i class="fas fa-arrow-left"></i> First Semester
+        </a>
+        <a href="/index.html" class="nav-button">
+          <i class="fas fa-home"></i> Home Page
+        </a>
+        <a href="/2nd_sem.html" class="nav-button secondary">
+          Second Semester <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About This Page</h3>
+        <p>Third Semester module details for DCSA-242, Diploma in Computer Science and Application.</p>
+        <p>Developed for TMA-2, Course-2303, DCSA-242, DIIT, Chittagong.</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="/index.html" style="color: #4fc3f7; text-decoration: none;">Home Page</a></p>
+        <p><a href="/1st_sem.html" style="color: #4fc3f7; text-decoration: none;">First Semester</a></p>
+        <p><a href="/2nd_sem.html" style="color: #4fc3f7; text-decoration: none;">Second Semester</a></p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Program Completion</h3>
+        <p>This is the final semester of the DCSA program. Successful completion leads to the Diploma in Computer
+          Science and Application.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2023 Bangladesh Open University. All Rights Reserved. | DCSA-242 Third Semester</p>
+    </div>
+  </footer>
+
+  <script>
+    // Add interactive effects to module cards
+    document.addEventListener('DOMContentLoaded', function () {
+      const moduleCards = document.querySelectorAll('.module-card');
+
+      moduleCards.forEach(card => {
+        card.addEventListener('mouseenter', function () {
+          this.style.zIndex = '10';
+        });
+
+        card.addEventListener('mouseleave', function () {
+          this.style.zIndex = '1';
+        });
+      });
+
+      // Add click effect to table rows
+      const tableRows = document.querySelectorAll('tbody tr');
+      tableRows.forEach(row => {
+        row.addEventListener('click', function () {
+          this.style.backgroundColor = 'rgba(26, 93, 133, 0.1)';
+          setTimeout(() => {
+            this.style.backgroundColor = '';
+          }, 300);
+        });
+      });
+
+      // Special effect for project row
+      const projectRow = document.querySelector('.project-row');
+      if (projectRow) {
+        projectRow.addEventListener('click', function () {
+          this.style.backgroundColor = 'rgba(252, 117, 8, 0.2)';
+          setTimeout(() => {
+            this.style.backgroundColor = '';
+          }, 300);
+        });
+      }
+
+      // Navigation button functionality
+      const navButtons = document.querySelectorAll('.nav-button');
+      navButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+          if (!this.getAttribute('href') || this.getAttribute('href') === '#') {
+            e.preventDefault();
+            alert('Page would navigate here in a complete implementation.');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCSA-242 - Diploma in Computer Science & Application</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@100;300;400;500;700&family=Sofia&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5d85;
+            --secondary-color: #0089a3;
+            --accent-color: #fc7508;
+            --light-color: #f0f8ff;
+            --dark-color: #0a2942;
+            --text-color: #333;
+            --text-light: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            letter-spacing: 0.5px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--text-light);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0icGF0dGVybiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1;
+        }
+
+        .logo-container img {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .header-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .header-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-body {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        /* School Banner */
+        .school-banner {
+            background: linear-gradient(90deg, var(--secondary-color), #00a8cc);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .school-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cmVjdCB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNiKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
+        }
+
+        /* Program Info */
+        .program-info {
+            padding: 2.5rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .program-info h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-info h2 i {
+            color: var(--accent-color);
+        }
+
+        .program-card {
+            background: var(--light-color);
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .program-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-card p {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+
+        /* Module Info */
+        .module-info {
+            padding: 2.5rem 2rem;
+        }
+
+        .module-info h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-info h2 i {
+            color: var(--accent-color);
+        }
+
+        /* Semester Cards */
+        .semester-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .semester-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eaeaea;
+        }
+
+        .semester-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .semester-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .semester-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .semester-body {
+            padding: 1.5rem;
+        }
+
+        .semester-body p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .semester-link {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            width: 100%;
+        }
+
+        .semester-link:hover {
+            background: #e56707;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid rgba(252, 117, 8, 0.3);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-link {
+            color: #4fc3f7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem 1rem;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+            
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .school-banner h2 {
+                font-size: 1.6rem;
+            }
+            
+            .program-info, .module-info {
+                padding: 2rem 1.5rem;
+            }
+            
+            .semester-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .school-banner {
+                padding: 2rem 1rem;
+            }
+            
+            .school-banner h2 {
+                font-size: 1.4rem;
+            }
+            
+            .program-card h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-body {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .semester-card {
+            animation: fadeIn 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .semester-card:nth-child(1) { animation-delay: 0.1s; }
+        .semester-card:nth-child(2) { animation-delay: 0.2s; }
+        .semester-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="./bou logo.svg" alt="Bangladesh Open University Logo"> 
+            <div class="header-text">
+                <h1>Bangladesh Open University</h1>
+                <p>School of Science and Technology</p>
+            </div>
+        </div>
+        <div class="header-text">
+            <h2>DCSA-242</h2>
+            <p>Diploma in Computer Science & Application</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <main class="main-body">
+            <!-- School Banner -->
+            <section class="school-banner">
+                <h2>School of Science and Technology</h2>
+                <p>Excellence in Technical Education and Research</p>
+            </section>
+
+            <!-- Program Information -->
+            <section class="program-info">
+                <h2><i class="fas fa-graduation-cap"></i> Program Information</h2>
+                <div class="program-card">
+                    <h3>Diploma in Computer Science and Application</h3>
+                    <p>This comprehensive diploma program equips students with practical skills and theoretical knowledge in computer science, software development, and IT applications. The curriculum is designed to meet industry demands and prepare students for successful careers in technology.</p>
+                </div>
+            </section>
+
+            <!-- Module Information -->
+            <section class="module-info">
+                <h2><i class="fas fa-book-open"></i> Module Information</h2>
+                <p>Select a semester to view detailed course information, syllabus, and learning resources.</p>
+                
+                <!-- Semester Cards -->
+                <div class="semester-container">
+                    <div class="semester-card">
+                        <div class="semester-header">
+                            <h3>First Semester</h3>
+                        </div>
+                        <div class="semester-body">
+                            <p>Foundational courses introducing programming fundamentals, computer basics, and essential mathematics for computer science.</p>
+                            <a href="/1st_sem.html" class="semester-link">View Courses <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="semester-card">
+                        <div class="semester-header">
+                            <h3>Second Semester</h3>
+                        </div>
+                        <div class="semester-body">
+                            <p>Intermediate courses covering data structures, web technologies, and database management systems.</p>
+                            <a href="/2nd_sem.html" class="semester-link">View Courses <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="semester-card">
+                        <div class="semester-header">
+                            <h3>Third Semester</h3>
+                        </div>
+                        <div class="semester-body">
+                            <p>Advanced topics including software engineering, networking, and project development.</p>
+                            <a href="/3rd_sem.html" class="semester-link">View Courses <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About This Project</h3>
+                <p>Developed for TMA-2, Course-2303, DCSA-242, DIIT, Chittagong as part of the Diploma in Computer Science and Application program.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Live Preview</h3>
+                <p>View the live version of this project:</p>
+                <p><a href="https://wonderful-stroopwafel-7691ad.netlify.app/" class="footer-link" target="_blank">https://wonderful-stroopwafel-7691ad.netlify.app/</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>Bangladesh Open University</p>
+                <p>School of Science and Technology</p>
+                <p>Gazipur, Bangladesh</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Bangladesh Open University. All Rights Reserved. | DCSA-242 Course Material</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add interactive effects to semester cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const semesterCards = document.querySelectorAll('.semester-card');
+            
+            semesterCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+            
+            // Add click effect to semester links
+            const semesterLinks = document.querySelectorAll('.semester-link');
+            semesterLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!this.getAttribute('href') || this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        alert('Semester page would open here in a complete implementation.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
